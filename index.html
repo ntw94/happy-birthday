@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday! 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Noto+Sans+KR:wght@400;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #0a0a2e;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            font-family: 'Noto Sans KR', sans-serif;
+        }
+
+        /* ===== 별빛 배경 ===== */
+        .stars {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .star {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: #fff;
+            border-radius: 50%;
+            animation: twinkle var(--dur) ease-in-out infinite alternate;
+        }
+        @keyframes twinkle {
+            0% { opacity: 0.2; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* ===== 색종이 파티클 ===== */
+        .confetti-container {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 10;
+        }
+        .confetti {
+            position: absolute;
+            top: -20px;
+            width: 10px;
+            height: 14px;
+            border-radius: 2px;
+            animation: confetti-fall var(--fall-dur) linear infinite;
+            animation-delay: var(--delay);
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-20px) rotateZ(0deg) rotateX(0deg); opacity: 1; }
+            75% { opacity: 1; }
+            100% { transform: translateY(100vh) rotateZ(720deg) rotateX(360deg); opacity: 0; }
+        }
+
+        /* ===== 메인 컨테이너 ===== */
+        .container {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(60px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== 케이크 SVG ===== */
+        .cake-wrapper {
+            margin: 0 auto 30px;
+            filter: drop-shadow(0 10px 40px rgba(255, 100, 150, 0.3));
+            animation: cakeFloat 3s ease-in-out infinite;
+        }
+        @keyframes cakeFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* 촛불 불꽃 깜빡임 */
+        .flame {
+            animation: flicker 0.3s ease-in-out infinite alternate;
+            transform-origin: center bottom;
+        }
+        .flame:nth-child(2) { animation-delay: 0.1s; }
+        .flame:nth-child(3) { animation-delay: 0.2s; }
+        @keyframes flicker {
+            0% { transform: scaleY(1) scaleX(1) rotate(-2deg); opacity: 0.9; }
+            100% { transform: scaleY(1.15) scaleX(0.9) rotate(2deg); opacity: 1; }
+        }
+
+        /* 불꽃 글로우 */
+        .flame-glow {
+            animation: glowPulse 0.5s ease-in-out infinite alternate;
+        }
+        @keyframes glowPulse {
+            0% { opacity: 0.3; r: 15; }
+            100% { opacity: 0.6; r: 20; }
+        }
+
+        /* ===== 타이틀 ===== */
+        .title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2.5rem, 7vw, 5rem);
+            background: linear-gradient(135deg, #ff6b9d, #ffc371, #ff6b9d, #c471f5);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease infinite;
+            margin-bottom: 15px;
+            text-shadow: none;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: #e0d0ff;
+            margin-bottom: 10px;
+            animation: fadeInUp 2s ease-out 0.5s both;
+        }
+
+        .message {
+            font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+            color: #b8a9d4;
+            max-width: 500px;
+            margin: 0 auto 30px;
+            line-height: 1.8;
+            animation: fadeInUp 2s ease-out 1s both;
+        }
+
+        /* ===== 풍선 ===== */
+        .balloon {
+            position: fixed;
+            bottom: -150px;
+            width: 50px;
+            height: 65px;
+            border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+            animation: balloonFloat var(--float-dur) ease-in-out infinite;
+            animation-delay: var(--delay);
+            z-index: 2;
+            opacity: 0.85;
+        }
+        .balloon::after {
+            content: '';
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            width: 1px;
+            height: 40px;
+            background: rgba(255,255,255,0.3);
+            transform: translateX(-50%);
+        }
+        .balloon::before {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-left: 5px solid transparent;
+            border-right: 5px solid transparent;
+            border-top: 8px solid inherit;
+        }
+        @keyframes balloonFloat {
+            0% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-35vh) rotate(5deg); }
+            50% { transform: translateY(-70vh) rotate(-3deg); }
+            75% { transform: translateY(-90vh) rotate(4deg); }
+            100% { transform: translateY(-120vh) rotate(0deg); opacity: 0; }
+        }
+
+        /* ===== 버튼 ===== */
+        .wish-btn {
+            position: relative;
+            padding: 14px 40px;
+            font-size: 1.1rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b9d, #c471f5);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            animation: fadeInUp 2s ease-out 1.5s both;
+            z-index: 5;
+        }
+        .wish-btn:hover {
+            transform: scale(1.08);
+            box-shadow: 0 8px 30px rgba(196, 113, 245, 0.5);
+        }
+        .wish-btn:active {
+            transform: scale(0.95);
+        }
+        .wish-btn .btn-sparkle {
+            position: absolute;
+            top: 50%; left: 50%;
+            width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 60%);
+            transform: translate(-50%, -50%) scale(0);
+            border-radius: 50%;
+            transition: transform 0.6s ease;
+        }
+        .wish-btn:hover .btn-sparkle {
+            transform: translate(-50%, -50%) scale(1);
+        }
+
+        /* ===== 폭죽 이펙트 ===== */
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 20;
+        }
+        .firework-particle {
+            position: absolute;
+            width: 5px; height: 5px;
+            border-radius: 50%;
+            animation: fireworkBurst 1.2s ease-out forwards;
+        }
+        @keyframes fireworkBurst {
+            0% { transform: translate(0, 0) scale(1); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+        }
+
+        /* ===== 음악 노트 ===== */
+        .music-notes {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            z-index: 5;
+            cursor: pointer;
+            opacity: 0.7;
+            transition: opacity 0.3s;
+        }
+        .music-notes:hover { opacity: 1; }
+        .note-float {
+            position: absolute;
+            animation: noteUp 2s ease-out forwards;
+            font-size: 1.2rem;
+        }
+        @keyframes noteUp {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-80px) rotate(20deg); opacity: 0; }
+        }
+
+        /* ===== 생일 카운터 ===== */
+        .birthday-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 30px;
+            color: #ffc371;
+            font-size: 0.9rem;
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 2s ease-out 0.3s both;
+        }
+
+        /* ===== 하트 파티클 ===== */
+        .heart-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 15;
+            font-size: 1.5rem;
+            animation: heartFloat 2s ease-out forwards;
+        }
+        @keyframes heartFloat {
+            0% { transform: translateY(0) scale(0); opacity: 1; }
+            50% { transform: translateY(-50px) scale(1.2); opacity: 0.8; }
+            100% { transform: translateY(-120px) scale(0.8); opacity: 0; }
+        }
+
+        /* ===== 타이밍 바 미니게임 ===== */
+        .timing-overlay {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(4px);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+        .timing-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .timing-label {
+            font-size: 1.4rem;
+            color: #fff;
+            margin-bottom: 15px;
+            font-weight: 700;
+            text-shadow: 0 2px 15px rgba(255,107,157,0.5);
+        }
+        .timing-sublabel {
+            font-size: 0.9rem;
+            color: #c8b8e8;
+            margin-bottom: 25px;
+        }
+        .timing-bar-container {
+            position: relative;
+            width: min(400px, 85vw);
+            height: 50px;
+            background: rgba(255,255,255,0.08);
+            border-radius: 25px;
+            border: 2px solid rgba(255,255,255,0.15);
+            overflow: hidden;
+            cursor: pointer;
+        }
+        .timing-zone {
+            position: absolute;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(80,220,100,0.35), rgba(80,220,100,0.15));
+            border-left: 2px solid rgba(80,220,100,0.7);
+            border-right: 2px solid rgba(80,220,100,0.7);
+            border-radius: 4px;
+            z-index: 1;
+        }
+        .timing-zone-label {
+            position: absolute;
+            top: -28px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.75rem;
+            color: #50dc64;
+            white-space: nowrap;
+            font-weight: 700;
+        }
+        .timing-indicator {
+            position: absolute;
+            top: 3px;
+            width: 8px;
+            height: calc(100% - 6px);
+            background: linear-gradient(180deg, #fff, #ffc371);
+            border-radius: 4px;
+            z-index: 2;
+            box-shadow: 0 0 12px rgba(255,195,113,0.8), 0 0 25px rgba(255,107,157,0.4);
+            transition: left 0.02s linear;
+        }
+        .timing-result {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #fff;
+            min-height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .timing-result.success {
+            color: #50dc64;
+            animation: resultPop 0.5s ease;
+        }
+        .timing-result.fail {
+            color: #ff6b6b;
+            animation: resultPop 0.5s ease;
+        }
+        @keyframes resultPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .timing-retry-btn {
+            margin-top: 15px;
+            padding: 10px 30px;
+            font-size: 1rem;
+            font-family: 'Noto Sans KR', sans-serif;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, #ff6b9d, #c471f5);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: none;
+            transition: transform 0.2s;
+        }
+        .timing-retry-btn:hover { transform: scale(1.08); }
+
+        /* 촛불 꺼짐 트랜지션 */
+        .flame-out {
+            animation: flameOut 0.5s ease-out forwards !important;
+        }
+        @keyframes flameOut {
+            0% { transform: scaleY(1) scaleX(1); opacity: 1; }
+            50% { transform: scaleY(1.3) scaleX(0.3); opacity: 0.6; }
+            100% { transform: scaleY(0) scaleX(0); opacity: 0; }
+        }
+        .glow-out {
+            animation: glowOut 0.5s ease-out forwards !important;
+        }
+        @keyframes glowOut {
+            to { opacity: 0; r: 0; }
+        }
+
+        /* ===== 반응형 ===== */
+        @media (max-width: 600px) {
+            .cake-wrapper svg {
+                width: 200px;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- 별빛 배경 -->
+<div class="stars" id="stars"></div>
+
+<!-- 색종이 -->
+<div class="confetti-container" id="confetti"></div>
+
+<!-- 풍선들 -->
+<div id="balloons"></div>
+
+<!-- 메인 -->
+<div class="container">
+    <div class="birthday-badge">🎉 Special Day 🎉</div>
+
+    <!-- 케이크 SVG -->
+    <div class="cake-wrapper">
+        <svg width="260" height="280" viewBox="0 0 260 280" xmlns="http://www.w3.org/2000/svg">
+            <!-- 접시 -->
+            <ellipse cx="130" cy="265" rx="120" ry="15" fill="#8B7355" opacity="0.6"/>
+
+            <!-- 케이크 바닥층 -->
+            <rect x="35" y="200" rx="12" ry="12" width="190" height="65" fill="#F4A460"/>
+            <rect x="35" y="200" rx="12" ry="12" width="190" height="20" fill="#DEB887" opacity="0.5"/>
+            <!-- 바닥층 장식 -->
+            <circle cx="60" cy="235" r="5" fill="#FF69B4" opacity="0.7"/>
+            <circle cx="90" cy="240" r="4" fill="#FFD700" opacity="0.7"/>
+            <circle cx="120" cy="238" r="5" fill="#87CEEB" opacity="0.7"/>
+            <circle cx="150" cy="235" r="4" fill="#FF69B4" opacity="0.7"/>
+            <circle cx="180" cy="240" r="5" fill="#FFD700" opacity="0.7"/>
+            <circle cx="200" cy="237" r="4" fill="#87CEEB" opacity="0.7"/>
+
+            <!-- 크림 웨이브 (바닥층 위) -->
+            <path d="M35 200 Q55 185 75 200 Q95 185 115 200 Q135 185 155 200 Q175 185 195 200 Q215 185 225 200" 
+                  fill="none" stroke="#FFF8DC" stroke-width="8" stroke-linecap="round"/>
+
+            <!-- 케이크 중간층 -->
+            <rect x="55" y="145" rx="10" ry="10" width="150" height="60" fill="#FF8C94"/>
+            <rect x="55" y="145" rx="10" ry="10" width="150" height="18" fill="#FFB6C1" opacity="0.5"/>
+
+            <!-- 크림 웨이브 (중간층 위) -->
+            <path d="M55 148 Q72 133 90 148 Q108 133 125 148 Q143 133 160 148 Q178 133 205 148" 
+                  fill="none" stroke="#FFF0F5" stroke-width="7" stroke-linecap="round"/>
+
+            <!-- 케이크 윗층 -->
+            <rect x="80" y="100" rx="8" ry="8" width="100" height="50" fill="#C9A0DC"/>
+            <rect x="80" y="100" rx="8" ry="8" width="100" height="15" fill="#DDA0DD" opacity="0.5"/>
+
+            <!-- 윗층 장식 -->
+            <text x="130" y="135" text-anchor="middle" font-size="14" fill="#FFF">♡ ♡ ♡</text>
+
+            <!-- 크림 웨이브 (윗층 위) -->
+            <path d="M80 103 Q97 90 113 103 Q130 90 147 103 Q163 90 180 103" 
+                  fill="none" stroke="#E6E6FA" stroke-width="6" stroke-linecap="round"/>
+
+            <!-- 초 1 -->
+            <rect x="105" y="60" width="5" height="42" rx="2" fill="#FFD700"/>
+            <g class="flame" id="flame1">
+                <ellipse cx="107.5" cy="55" rx="7" ry="12" fill="#FF6347"/>
+                <ellipse cx="107.5" cy="52" rx="4" ry="8" fill="#FFA500"/>
+                <ellipse cx="107.5" cy="50" rx="2" ry="5" fill="#FFFF00"/>
+            </g>
+            <circle class="flame-glow" id="glow1" cx="107.5" cy="52" r="15" fill="#FFA500" opacity="0.3"/>
+            <!-- 연기 1 -->
+            <g id="smoke1" style="display:none">
+                <circle cx="107.5" cy="48" r="3" fill="#aaa" opacity="0.6"><animate attributeName="cy" from="48" to="20" dur="1.2s" fill="freeze"/><animate attributeName="opacity" from="0.6" to="0" dur="1.2s" fill="freeze"/><animate attributeName="r" from="3" to="8" dur="1.2s" fill="freeze"/></circle>
+                <circle cx="109" cy="45" r="2" fill="#999" opacity="0.4"><animate attributeName="cy" from="45" to="15" dur="1.5s" fill="freeze"/><animate attributeName="opacity" from="0.4" to="0" dur="1.5s" fill="freeze"/><animate attributeName="r" from="2" to="6" dur="1.5s" fill="freeze"/></circle>
+            </g>
+
+            <!-- 초 2 -->
+            <rect x="128" y="55" width="5" height="47" rx="2" fill="#FF69B4"/>
+            <g class="flame" id="flame2" style="animation-delay: 0.15s">
+                <ellipse cx="130.5" cy="50" rx="7" ry="12" fill="#FF6347"/>
+                <ellipse cx="130.5" cy="47" rx="4" ry="8" fill="#FFA500"/>
+                <ellipse cx="130.5" cy="45" rx="2" ry="5" fill="#FFFF00"/>
+            </g>
+            <circle class="flame-glow" id="glow2" cx="130.5" cy="47" r="15" fill="#FFA500" opacity="0.3" style="animation-delay: 0.15s"/>
+            <!-- 연기 2 -->
+            <g id="smoke2" style="display:none">
+                <circle cx="130.5" cy="43" r="3" fill="#aaa" opacity="0.6"><animate attributeName="cy" from="43" to="15" dur="1.2s" fill="freeze"/><animate attributeName="opacity" from="0.6" to="0" dur="1.2s" fill="freeze"/><animate attributeName="r" from="3" to="8" dur="1.2s" fill="freeze"/></circle>
+                <circle cx="132" cy="40" r="2" fill="#999" opacity="0.4"><animate attributeName="cy" from="40" to="10" dur="1.5s" fill="freeze"/><animate attributeName="opacity" from="0.4" to="0" dur="1.5s" fill="freeze"/><animate attributeName="r" from="2" to="6" dur="1.5s" fill="freeze"/></circle>
+            </g>
+
+            <!-- 초 3 -->
+            <rect x="151" y="62" width="5" height="40" rx="2" fill="#87CEEB"/>
+            <g class="flame" id="flame3" style="animation-delay: 0.25s">
+                <ellipse cx="153.5" cy="57" rx="7" ry="12" fill="#FF6347"/>
+                <ellipse cx="153.5" cy="54" rx="4" ry="8" fill="#FFA500"/>
+                <ellipse cx="153.5" cy="52" rx="2" ry="5" fill="#FFFF00"/>
+            </g>
+            <circle class="flame-glow" id="glow3" cx="153.5" cy="54" r="15" fill="#FFA500" opacity="0.3" style="animation-delay: 0.25s"/>
+            <!-- 연기 3 -->
+            <g id="smoke3" style="display:none">
+                <circle cx="153.5" cy="49" r="3" fill="#aaa" opacity="0.6"><animate attributeName="cy" from="49" to="20" dur="1.2s" fill="freeze"/><animate attributeName="opacity" from="0.6" to="0" dur="1.2s" fill="freeze"/><animate attributeName="r" from="3" to="8" dur="1.2s" fill="freeze"/></circle>
+                <circle cx="155" cy="46" r="2" fill="#999" opacity="0.4"><animate attributeName="cy" from="46" to="15" dur="1.5s" fill="freeze"/><animate attributeName="opacity" from="0.4" to="0" dur="1.5s" fill="freeze"/><animate attributeName="r" from="2" to="6" dur="1.5s" fill="freeze"/></circle>
+            </g>
+
+            <!-- 딸기 장식 -->
+            <circle cx="95" cy="100" r="8" fill="#FF3030"/>
+            <path d="M91 95 L95 90 L99 95" fill="#228B22" stroke="#228B22" stroke-width="1"/>
+            <circle cx="165" cy="100" r="8" fill="#FF3030"/>
+            <path d="M161 95 L165 90 L169 95" fill="#228B22" stroke="#228B22" stroke-width="1"/>
+        </svg>
+    </div>
+
+    <h1 class="title">Happy Birthday!</h1>
+    <p class="subtitle">🎈 생일 축하해! 🎈</p>
+    <p class="message">
+        생축 생축~~~~~~~~~<br>
+        항상 행복하고 좋은 일만 가득하길 🌟<br>
+        🎈올해도 힘내자!!!🎈
+    </p>
+
+    <button class="wish-btn" id="mainBtn" onclick="startTimingGame()">
+        <span class="btn-sparkle"></span>
+        🎂 촛불 끄기! 🎂
+    </button>
+</div>
+
+<!-- 타이밍 바 미니게임 오버레이 -->
+<div class="timing-overlay" id="timingOverlay">
+    <div class="timing-label">🕯️ 후~ 촛불을 꺼봐!</div>
+    <div class="timing-sublabel">초록색 구간에 맞춰 클릭하세요!</div>
+    <div class="timing-bar-container" id="timingBar" onclick="stopTiming()">
+        <div class="timing-zone" id="timingZone">
+            <div class="timing-zone-label">여기!</div>
+        </div>
+        <div class="timing-indicator" id="timingIndicator"></div>
+    </div>
+    <div class="timing-result" id="timingResult"></div>
+    <button class="timing-retry-btn" id="retryBtn" onclick="retryTiming()">🔄 다시 도전!</button>
+</div>
+
+<script>
+    // ===== 별 생성 =====
+    const starsEl = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+        const star = document.createElement('div');
+        star.classList.add('star');
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--dur', (1 + Math.random() * 3) + 's');
+        star.style.animationDelay = Math.random() * 3 + 's';
+        star.style.width = star.style.height = (1 + Math.random() * 3) + 'px';
+        starsEl.appendChild(star);
+    }
+
+    // ===== 색종이 생성 =====
+    const confettiEl = document.getElementById('confetti');
+    const confettiColors = ['#ff6b9d','#ffc371','#c471f5','#87CEEB','#FFD700','#FF69B4','#00CED1','#FF6347','#7B68EE'];
+    for (let i = 0; i < 40; i++) {
+        const c = document.createElement('div');
+        c.classList.add('confetti');
+        c.style.left = Math.random() * 100 + '%';
+        c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+        c.style.setProperty('--fall-dur', (4 + Math.random() * 6) + 's');
+        c.style.setProperty('--delay', Math.random() * 8 + 's');
+        c.style.width = (6 + Math.random() * 8) + 'px';
+        c.style.height = (8 + Math.random() * 10) + 'px';
+        c.style.borderRadius = Math.random() > 0.5 ? '50%' : '2px';
+        confettiEl.appendChild(c);
+    }
+
+    // ===== 풍선 생성 =====
+    const balloonsEl = document.getElementById('balloons');
+    const balloonColors = ['#FF6B6B','#4ECDC4','#FFE66D','#A78BFA','#F472B6','#34D399','#FB923C'];
+    for (let i = 0; i < 8; i++) {
+        const b = document.createElement('div');
+        b.classList.add('balloon');
+        b.style.left = (5 + Math.random() * 85) + '%';
+        b.style.background = `radial-gradient(circle at 30% 30%, ${balloonColors[i % balloonColors.length]}dd, ${balloonColors[i % balloonColors.length]}88)`;
+        b.style.setProperty('--float-dur', (8 + Math.random() * 10) + 's');
+        b.style.setProperty('--delay', (Math.random() * 12) + 's');
+        b.style.width = (40 + Math.random() * 25) + 'px';
+        b.style.height = (50 + Math.random() * 30) + 'px';
+        balloonsEl.appendChild(b);
+    }
+
+    // ===== 폭죽 효과 =====
+    function createFirework(x, y) {
+        const fw = document.createElement('div');
+        fw.classList.add('firework');
+        fw.style.left = x + 'px';
+        fw.style.top = y + 'px';
+        const colors = ['#FF6B9D','#FFC371','#C471F5','#87CEEB','#FFD700','#FF69B4','#00CED1'];
+        
+        for (let i = 0; i < 20; i++) {
+            const p = document.createElement('div');
+            p.classList.add('firework-particle');
+            const angle = (360 / 20) * i;
+            const dist = 60 + Math.random() * 80;
+            const tx = Math.cos(angle * Math.PI / 180) * dist;
+            const ty = Math.sin(angle * Math.PI / 180) * dist;
+            p.style.setProperty('--tx', tx + 'px');
+            p.style.setProperty('--ty', ty + 'px');
+            p.style.background = colors[Math.floor(Math.random() * colors.length)];
+            p.style.animationDelay = Math.random() * 0.2 + 's';
+            fw.appendChild(p);
+        }
+        
+        document.body.appendChild(fw);
+        setTimeout(() => fw.remove(), 1500);
+    }
+
+    // ===== 하트 버스트 =====
+    function heartBurst(x, y) {
+        const hearts = ['❤️','💖','💕','💗','💝','🩷','🩵'];
+        for (let i = 0; i < 6; i++) {
+            const h = document.createElement('div');
+            h.classList.add('heart-burst');
+            h.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            h.style.left = (x - 10 + Math.random() * 60 - 30) + 'px';
+            h.style.top = (y - 10) + 'px';
+            h.style.animationDelay = Math.random() * 0.3 + 's';
+            document.body.appendChild(h);
+            setTimeout(() => h.remove(), 2200);
+        }
+    }
+
+    // ===== 타이밍 바 미니게임 =====
+    let timingAnim = null;
+    let timingPos = 0;
+    let timingSpeed = 2.5;
+    let timingDirection = 1;
+    let timingRunning = false;
+    let candlesOut = false;
+    let celebrateCount = 0;
+
+    const overlay = document.getElementById('timingOverlay');
+    const indicator = document.getElementById('timingIndicator');
+    const zone = document.getElementById('timingZone');
+    const resultEl = document.getElementById('timingResult');
+    const retryBtn = document.getElementById('retryBtn');
+    const mainBtn = document.getElementById('mainBtn');
+
+    // 초록 존 위치 (중앙 부근, 랜덤 약간)
+    function setupZone() {
+        const barW = document.getElementById('timingBar').offsetWidth;
+        const zoneW = barW * 0.18; // 18% 너비
+        const center = barW / 2;
+        const offset = (Math.random() - 0.5) * barW * 0.2;
+        const zoneLeft = center + offset - zoneW / 2;
+        zone.style.width = zoneW + 'px';
+        zone.style.left = zoneLeft + 'px';
+        return { left: zoneLeft, right: zoneLeft + zoneW };
+    }
+
+    let zoneRange = { left: 0, right: 0 };
+
+    function startTimingGame() {
+        if (candlesOut) {
+            celebrate();
+            return;
+        }
+        overlay.classList.add('active');
+        resultEl.textContent = '';
+        resultEl.className = 'timing-result';
+        retryBtn.style.display = 'none';
+        timingPos = 0;
+        timingDirection = 1;
+        timingSpeed = 2.5 + Math.random() * 1.5;
+        zoneRange = setupZone();
+        timingRunning = true;
+        animateTiming();
+    }
+
+    function animateTiming() {
+        if (!timingRunning) return;
+        const barW = document.getElementById('timingBar').offsetWidth;
+        timingPos += timingSpeed * timingDirection;
+        if (timingPos >= barW - 8) { timingDirection = -1; timingSpeed += 0.15; }
+        if (timingPos <= 0) { timingDirection = 1; timingSpeed += 0.15; }
+        indicator.style.left = timingPos + 'px';
+        timingAnim = requestAnimationFrame(animateTiming);
+    }
+
+    function stopTiming() {
+        if (!timingRunning) return;
+        timingRunning = false;
+        cancelAnimationFrame(timingAnim);
+
+        const indicatorCenter = timingPos + 4;
+        if (indicatorCenter >= zoneRange.left && indicatorCenter <= zoneRange.right) {
+            // 성공!
+            resultEl.textContent = '🎉 성공! 촛불이 꺼졌어!';
+            resultEl.className = 'timing-result success';
+            candlesOut = true;
+            blowOutCandles();
+            setTimeout(() => {
+                overlay.classList.remove('active');
+                celebrate();
+                mainBtn.innerHTML = '<span class="btn-sparkle"></span>🎉 축하해!! 🎉';
+                mainBtn.onclick = celebrate;
+            }, 1800);
+        } else {
+            // 실패
+            resultEl.textContent = '💨 아쉽다~ 다시 도전해봐!';
+            resultEl.className = 'timing-result fail';
+            retryBtn.style.display = 'inline-block';
+        }
+    }
+
+    function retryTiming() {
+        resultEl.textContent = '';
+        resultEl.className = 'timing-result';
+        retryBtn.style.display = 'none';
+        timingPos = 0;
+        timingDirection = 1;
+        timingSpeed = 2.5 + Math.random() * 1.5;
+        zoneRange = setupZone();
+        timingRunning = true;
+        animateTiming();
+    }
+
+    // ===== 촛불 끄기 애니메이션 =====
+    function blowOutCandles() {
+        for (let i = 1; i <= 3; i++) {
+            const delay = (i - 1) * 300;
+            setTimeout(() => {
+                const flame = document.getElementById('flame' + i);
+                const glow = document.getElementById('glow' + i);
+                const smoke = document.getElementById('smoke' + i);
+                flame.classList.add('flame-out');
+                glow.classList.add('glow-out');
+                // 연기 표시
+                smoke.style.display = 'block';
+                // 완전히 숨기기
+                setTimeout(() => {
+                    flame.style.display = 'none';
+                    glow.style.display = 'none';
+                }, 600);
+            }, delay);
+        }
+    }
+
+    // ===== 축하 이펙트 =====
+    function celebrate() {
+        celebrateCount++;
+        
+        // 여러 곳에서 폭죽
+        for (let i = 0; i < 5; i++) {
+            setTimeout(() => {
+                createFirework(
+                    Math.random() * window.innerWidth,
+                    Math.random() * window.innerHeight * 0.6
+                );
+            }, i * 300);
+        }
+
+        // 하트 버스트
+        const btn = document.querySelector('.wish-btn');
+        const rect = btn.getBoundingClientRect();
+        heartBurst(rect.left + rect.width / 2, rect.top);
+
+        // 추가 색종이
+        for (let i = 0; i < 30; i++) {
+            const c = document.createElement('div');
+            c.classList.add('confetti');
+            c.style.left = Math.random() * 100 + '%';
+            c.style.background = confettiColors[Math.floor(Math.random() * confettiColors.length)];
+            c.style.setProperty('--fall-dur', (2 + Math.random() * 3) + 's');
+            c.style.setProperty('--delay', Math.random() * 0.5 + 's');
+            c.style.width = (8 + Math.random() * 10) + 'px';
+            c.style.height = (10 + Math.random() * 12) + 'px';
+            confettiEl.appendChild(c);
+            setTimeout(() => c.remove(), 5000);
+        }
+
+        // 버튼 텍스트 변경
+        const messages = [
+            '🎉 축하해!! 🎉',
+            '🥳 최고의 하루! 🥳',
+            '🌟 행복해라!! 🌟',
+            '💖 생일 축하!! 💖'
+        ];
+        mainBtn.innerHTML = `<span class="btn-sparkle"></span>${messages[celebrateCount % messages.length]}`;
+    }
+
+    // 키보드 스페이스바로도 타이밍 멈추기
+    document.addEventListener('keydown', (e) => {
+        if (e.code === 'Space' && timingRunning) {
+            e.preventDefault();
+            stopTiming();
+        }
+    });
+
+    // ===== 클릭시 반짝임 =====
+    document.addEventListener('click', (e) => {
+        for (let i = 0; i < 3; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('heart-burst');
+            sparkle.textContent = ['✨','⭐','🌟'][Math.floor(Math.random() * 3)];
+            sparkle.style.left = (e.clientX + Math.random() * 40 - 20) + 'px';
+            sparkle.style.top = (e.clientY) + 'px';
+            sparkle.style.fontSize = '1rem';
+            document.body.appendChild(sparkle);
+            setTimeout(() => sparkle.remove(), 2000);
+        }
+    });
+</script>
+
+</body>
+</html>
